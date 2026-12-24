@@ -1,0 +1,32 @@
+name: Monthly parcel field check
+
+# Counties rename or drop fields in their parcel map layers now and then. When that
+# happens the server refuses the whole look-up, so a county quietly stops working.
+# This runs scripts/check-parcel-fields.mjs against the live District III server once a
+# month: if any county's fields have changed, the job fails and GitHub emails the repo
+# owner. Run it by hand any time from the Actions tab ("Run workflow").
+#
+# Note: scheduled workflows only fire from the default branch, so this starts running
+# once it is merged to main.
+
+on:
+  schedule:
+    - cron: '23 13 1 * *'   # 13:23 UTC on the 1st of each month (~7:23am Central)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parcels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check every county's parcel layer still has the fields we ask for
+        run: npm run check:parcels
