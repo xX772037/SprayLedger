@@ -37,7 +37,7 @@ export const PARCEL_SOURCES = [
   { county: 'Aurora', url: `${BASE}/AURORA_COUNTY_WEB_LAYERS/MapServer/8`, bbox: [43.4919, -98.8190, 43.9451, -98.3059],
     f: { site: ['SITE_ADDRESS'], owner: ['OWNERNAME'], parcel: ['PARCEL_ID'], acres: ['DEEDED_ACRE'], legal: ['LEGAL'], ...mail(['MAILING_ADDRESS'], ['MAILING_CITY', 'MAILING_STATE', 'MAILING_ZIP']) } },
   { county: 'Bennett', url: `${BASE}/BENNETT_COUNTY_WEB_LAYERS/MapServer/4`, bbox: [42.9874, -102.1165, 43.4003, -101.2225],
-    f: { site: ['SITE_ADDRESS'], owner: ['OWNERNAME', 'ADD_OWNER'], parcel: ['PARCEL_LINK', 'PARCEL_ID'], acres: ['DEEDED_ACRE'], legal: ['LEGAL'], ...mail(['MAILING_ADDRESS'], ['MAILING_CITY', 'MAILING_ST', 'MAILING_STATE', 'MAILING_ZIP']) } },
+    f: { site: ['SITE_ADDRESS'], owner: ['OWNERNAME'], parcel: ['PARCEL_LINK', 'PARCEL_ID'], acres: ['DEEDED_ACRE'], legal: ['LEGAL'], ...mail(['MAILING_ADDRESS'], ['MAILING_CITY', 'MAILING_ST', 'MAILING_ZIP']) } },
   { county: 'Brule', url: `${BASE}/BRULE_COUNTY_WEB_LAYERS/MapServer/12`, bbox: [43.4936, -99.5034, 43.9422, -98.7835], joinLegal: true,
     f: { site: ['TC_SITE_ADDRESS'], owner: ['TC_OWNER'], parcel: ['PARCEL_ID', 'PARCEL'], acres: ['TC_ACRES', 'A1_ACRES'], legal: TC_LEGAL, ...mail(['TC_ADDRESS'], ['TC_CITY_ST', 'TC_ZIP']) } },
   { county: 'Buffalo', url: `${BASE}/BUFFALO_COUNTY_WEB_LAYERS/MapServer/20`, bbox: [43.9291, -99.5761, 44.2027, -98.9211],
